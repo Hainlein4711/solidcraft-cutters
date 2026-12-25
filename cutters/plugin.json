@@ -22,6 +22,7 @@
       "solid.move",
       "solid.remove",
       "body.rename",
+      "browser.visibility",
       "view.fit"
     ],
     "limits": {

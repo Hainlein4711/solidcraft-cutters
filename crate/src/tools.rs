@@ -54,6 +54,13 @@ fn inspect<H: Host>(host: &mut H, picked: &Picked, key: &'static str) -> Result<
     Ok(read)
 }
 
+/// Shows the sketch again, which SolidCraft hides once it is used: the stamp for a cutter is
+/// picked from the same one.
+fn show<H: Host>(host: &mut H, sketch: &Value) -> Result<(), H::Error> {
+    host.run("browser.visibility", json!({"items": [sketch], "visible": true}))?;
+    Ok(())
+}
+
 fn measure<H: Host>(host: &mut H) -> Result<Vec<Body>, H::Error> {
     Ok(bodies::read(&host.run("inspect.measure", json!({}))?))
 }
@@ -170,6 +177,7 @@ fn cookie_cutter<H: Host>(host: &mut H, params: &Value) -> Result<Value, H::Erro
         "the outline is too fine for this wall",
     )?;
     settle(host, &before, std::slice::from_ref(&name), true)?;
+    show(host, &sketch)?;
     Ok(json!({
         "body": name,
         "cookie_size": size(&built, 2.0 * if rim > 0.0 { thickness + rim } else { thickness }),
@@ -341,6 +349,7 @@ fn stamp<H: Host>(host: &mut H, params: &Value) -> Result<Value, H::Error> {
         }))?;
         result.push(name);
     }
+    show(host, &sketch)?;
     let mut notes = vec![
         "Print it as it lies, motif up, without supports. It is mirrored on purpose: the print in the dough reads as drawn.",
     ];
@@ -437,7 +446,10 @@ fn text_stencil<H: Host>(host: &mut H, params: &Value) -> Result<Value, H::Error
     if picked.profiles.is_empty() {
         return Err(field("text", "has no closed shapes in this font").into());
     }
-    perforate(host, &plate, &picked, &read, "text")
+    let built = perforate(host, &plate, &picked, &read, "text")?;
+    // Only here: the preview runs this too, and a view that moves would get in the way of picking.
+    host.run("view.fit", json!({}))?;
+    Ok(built)
 }
 
 /// A plate with the picked shapes cut out, and bridges to the pieces that would fall out.

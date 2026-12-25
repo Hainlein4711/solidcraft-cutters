@@ -24,7 +24,6 @@ mod component {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
             let params = parse(&params)?;
             let reply = tools::run(&mut App, &entry, &params).map_err(|e| name_field(&entry, e))?;
-            let _ = commands::run("view.fit", "{}");
             Ok(reply.to_string())
         }
     }

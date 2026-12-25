@@ -29,7 +29,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 
 1. Make a sketch on the XY plane, or on a plane parallel to it. Draw a closed shape, or use **Insert SVG** in the sketch.
 2. Start a tool and pick the shape. Text Stencil needs no sketch.
-3. The new part is set down on Z = 0 beside what is already there, the way it prints without supports.
+3. The new part is set down on Z = 0 beside what is already there, the way it prints without supports. The sketch of a cutter or stamp stays visible, so you can pick the same outline for the other one.
 
 Cutters and stamps look mirrored when they lie on the print bed. That is right: turned over, they give the cookie the way you drew it.
 
