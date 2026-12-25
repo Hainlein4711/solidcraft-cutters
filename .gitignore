@@ -2,3 +2,4 @@ crate/target/
 cutters/cutters.wasm
 cutters.zip
 out/
+*.bak
