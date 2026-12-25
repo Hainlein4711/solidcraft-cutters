@@ -52,6 +52,8 @@ The inside of the cutter is exactly the shape you drew, so the cookie has its si
 
 ![A stamp with a face, and its handle](images/stamp.png)
 
+![The Stamp dialog in SolidCraft with its preview](images/in-app.png)
+
 Pick the same outline as for the cutter. With nothing else picked, every shape straight inside the outline is raised. Or pick the shapes yourself, and lines and curves to raise as ridges. Whatever crosses the edge of the plate is cut off there.
 
 | Field | Default | Range | What it does |

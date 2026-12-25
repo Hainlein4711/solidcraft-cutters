@@ -42,6 +42,10 @@
     {
       "path": "images/text-stencil.png",
       "role": "image"
+    },
+    {
+      "path": "images/in-app.png",
+      "role": "image"
     }
   ]
 }
