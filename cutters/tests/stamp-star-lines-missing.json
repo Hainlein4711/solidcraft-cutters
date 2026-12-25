@@ -1,0 +1,17 @@
+{
+  "entry": "stamp",
+  "design": "star.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "no closed shapes inside the outline"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "entry": "cookie-cutter",
+  "design": "two-shapes.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 1
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "pick one closed shape"
+  }
+}

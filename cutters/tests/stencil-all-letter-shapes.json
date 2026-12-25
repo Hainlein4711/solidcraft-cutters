@@ -1,0 +1,73 @@
+{
+  "entry": "stencil",
+  "design": "letters.sc",
+  "params": {
+    "shapes": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 1
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 2
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 3
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 4
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 5
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 6
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 7
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 8
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 9
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 10
+      },
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 11
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

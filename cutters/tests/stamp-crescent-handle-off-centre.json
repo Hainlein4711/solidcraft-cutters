@@ -1,0 +1,24 @@
+{
+  "entry": "stamp",
+  "design": "crescent.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ],
+    "motif": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Separate handle: there is no plate for its socket"
+  }
+}
