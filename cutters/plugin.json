@@ -1,0 +1,455 @@
+{
+  "id": "cutters",
+  "name": "Cutters & Stencils",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Cookie cutters, stamps and stencils to 3D print, from closed sketch shapes, an inserted SVG or a text. Stencils get bridges that hold the middle of letters such as O and A.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "cutters.wasm",
+    "commands": [
+      "inspect.measure",
+      "sketch.create",
+      "sketch.text",
+      "sketch.finish",
+      "sketch.inspect",
+      "solid.extrude",
+      "solid.combine",
+      "solid.box",
+      "solid.cylinder",
+      "solid.move",
+      "solid.remove",
+      "body.rename",
+      "browser.visibility",
+      "view.fit"
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 5000
+    },
+    "ribbon_groups": [
+      {
+        "label": "Cutters & Stencils",
+        "entries": [
+          "cookie-cutter",
+          "stamp",
+          "stencil",
+          "text-stencil"
+        ],
+        "icon": "icons/cutters.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "cookie-cutter",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Cookie Cutter",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "outline"
+          ],
+          "properties": {
+            "outline": {
+              "type": "array",
+              "title": "Outline",
+              "description": "One closed shape of a flat sketch, drawn or inserted from an SVG. Shapes inside it are ignored.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "profile"
+                ]
+              }
+            },
+            "height": {
+              "type": "number",
+              "title": "Height",
+              "default": 15.0,
+              "minimum": 8.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Cutter"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 1.2,
+              "minimum": 0.8,
+              "maximum": 4.0,
+              "unit": "mm"
+            },
+            "blade": {
+              "type": "number",
+              "title": "Blade thickness",
+              "default": 0.45,
+              "minimum": 0.3,
+              "maximum": 2.0,
+              "unit": "mm",
+              "description": "One line of a 0.4 mm nozzle is about 0.45 mm."
+            },
+            "blade_height": {
+              "type": "number",
+              "title": "Blade depth",
+              "default": 3.0,
+              "minimum": 0.0,
+              "maximum": 20.0,
+              "unit": "mm",
+              "description": "How deep the thin blade is. 0: no thinner blade."
+            },
+            "rim_width": {
+              "type": "number",
+              "title": "Rim width",
+              "default": 4.0,
+              "minimum": 0.0,
+              "maximum": 15.0,
+              "unit": "mm",
+              "description": "The rim to press on, beyond the wall. 0: no rim."
+            },
+            "rim_height": {
+              "type": "number",
+              "title": "Rim thickness",
+              "default": 2.0,
+              "minimum": 0.8,
+              "maximum": 6.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create cutter",
+          "x-solidcraft-icon": "icons/cookie-cutter.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "stamp",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Stamp",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "outline"
+          ],
+          "properties": {
+            "outline": {
+              "type": "array",
+              "title": "Outline",
+              "description": "The closed shape the cutter was made from.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "profile"
+                ]
+              }
+            },
+            "motif": {
+              "type": "array",
+              "title": "Raised shapes",
+              "description": "Closed shapes to raise. With no shapes and no lines picked: every shape inside the outline.",
+              "maxItems": 200,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "profile"
+                ]
+              }
+            },
+            "lines": {
+              "type": "array",
+              "title": "Raised lines",
+              "description": "Lines and curves to raise as thin ridges.",
+              "maxItems": 200,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "sketch_curve"
+                ]
+              }
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance in cutter",
+              "default": 0.5,
+              "minimum": 0.0,
+              "maximum": 3.0,
+              "unit": "mm",
+              "description": "Gap to the cutter's wall, all round.",
+              "x-solidcraft-section": "Stamp"
+            },
+            "plate": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 10.0,
+              "unit": "mm"
+            },
+            "relief": {
+              "type": "number",
+              "title": "Motif height",
+              "default": 2.0,
+              "minimum": 0.5,
+              "maximum": 6.0,
+              "unit": "mm"
+            },
+            "line_width": {
+              "type": "number",
+              "title": "Line width",
+              "default": 1.2,
+              "minimum": 0.4,
+              "maximum": 5.0,
+              "unit": "mm"
+            },
+            "handle": {
+              "type": "boolean",
+              "title": "Separate handle",
+              "default": true,
+              "description": "A round grip with a peg that is glued into the plate's back.",
+              "x-solidcraft-section": "Handle"
+            },
+            "handle_diameter": {
+              "type": "number",
+              "title": "Handle diameter",
+              "default": 20.0,
+              "minimum": 12.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "handle",
+                "eq": true
+              }
+            },
+            "handle_height": {
+              "type": "number",
+              "title": "Handle height",
+              "default": 25.0,
+              "minimum": 10.0,
+              "maximum": 80.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "handle",
+                "eq": true
+              }
+            }
+          },
+          "x-solidcraft-submit-label": "Create stamp",
+          "x-solidcraft-icon": "icons/stamp.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "stencil",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Stencil",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "shapes"
+          ],
+          "properties": {
+            "shapes": {
+              "type": "array",
+              "title": "Shapes",
+              "description": "The closed shapes of one flat sketch to cut out.",
+              "minItems": 1,
+              "maxItems": 200,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "profile"
+                ]
+              }
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 1.0,
+              "minimum": 0.4,
+              "maximum": 5.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Plate"
+            },
+            "margin": {
+              "type": "number",
+              "title": "Margin around",
+              "default": 10.0,
+              "minimum": 2.0,
+              "maximum": 100.0,
+              "unit": "mm",
+              "description": "From the shapes to the plate's edge."
+            },
+            "bridge_width": {
+              "type": "number",
+              "title": "Bridge width",
+              "default": 1.5,
+              "minimum": 0.4,
+              "maximum": 10.0,
+              "unit": "mm",
+              "description": "Bridges hold pieces such as the middle of an O.",
+              "x-solidcraft-section": "Bridges"
+            },
+            "bridges": {
+              "type": "string",
+              "title": "Bridges per piece",
+              "default": "1",
+              "description": "Bars across each loose piece. Two or three hold large pieces better.",
+              "oneOf": [
+                {
+                  "const": "1",
+                  "title": "One bar"
+                },
+                {
+                  "const": "2",
+                  "title": "Two bars"
+                },
+                {
+                  "const": "3",
+                  "title": "Three bars"
+                }
+              ]
+            },
+            "bridge_direction": {
+              "type": "string",
+              "title": "Bridge direction",
+              "default": "vertical",
+              "oneOf": [
+                {
+                  "const": "vertical",
+                  "title": "Vertical"
+                },
+                {
+                  "const": "horizontal",
+                  "title": "Horizontal"
+                }
+              ]
+            }
+          },
+          "x-solidcraft-submit-label": "Create stencil",
+          "x-solidcraft-icon": "icons/stencil.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "text-stencil",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Text Stencil",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "text": {
+              "type": "string",
+              "title": "Text",
+              "default": "STENCIL",
+              "maxLength": 40,
+              "x-solidcraft-section": "Text"
+            },
+            "text_2": {
+              "type": "string",
+              "title": "Second line",
+              "default": "",
+              "maxLength": 40
+            },
+            "text_3": {
+              "type": "string",
+              "title": "Third line",
+              "default": "",
+              "maxLength": 40
+            },
+            "text_height": {
+              "type": "number",
+              "title": "Letter height",
+              "default": 20.0,
+              "minimum": 5.0,
+              "maximum": 300.0,
+              "unit": "mm",
+              "description": "Height of a capital letter."
+            },
+            "font": {
+              "type": "string",
+              "title": "Font",
+              "default": "",
+              "maxLength": 200,
+              "description": "Empty: SolidCraft's own Liberation Sans. For bold letters pick a bold font.",
+              "x-solidcraft-font": true
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 1.0,
+              "minimum": 0.4,
+              "maximum": 5.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Plate"
+            },
+            "margin": {
+              "type": "number",
+              "title": "Margin around",
+              "default": 10.0,
+              "minimum": 2.0,
+              "maximum": 100.0,
+              "unit": "mm",
+              "description": "From the shapes to the plate's edge."
+            },
+            "bridge_width": {
+              "type": "number",
+              "title": "Bridge width",
+              "default": 1.5,
+              "minimum": 0.4,
+              "maximum": 10.0,
+              "unit": "mm",
+              "description": "Bridges hold pieces such as the middle of an O.",
+              "x-solidcraft-section": "Bridges"
+            },
+            "bridges": {
+              "type": "string",
+              "title": "Bridges per piece",
+              "default": "1",
+              "description": "Bars across each loose piece. Two or three hold large pieces better.",
+              "oneOf": [
+                {
+                  "const": "1",
+                  "title": "One bar"
+                },
+                {
+                  "const": "2",
+                  "title": "Two bars"
+                },
+                {
+                  "const": "3",
+                  "title": "Three bars"
+                }
+              ]
+            },
+            "bridge_direction": {
+              "type": "string",
+              "title": "Bridge direction",
+              "default": "vertical",
+              "oneOf": [
+                {
+                  "const": "vertical",
+                  "title": "Vertical"
+                },
+                {
+                  "const": "horizontal",
+                  "title": "Horizontal"
+                }
+              ]
+            }
+          },
+          "x-solidcraft-submit-label": "Create stencil",
+          "x-solidcraft-icon": "icons/text-stencil.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      }
+    ]
+  }
+}

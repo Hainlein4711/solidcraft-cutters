@@ -1,0 +1,19 @@
+{
+  "entry": "cookie-cutter",
+  "design": "star.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ],
+    "height": 8.0,
+    "blade_height": 6.0
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Blade depth: must be at most 5 mm"
+  }
+}

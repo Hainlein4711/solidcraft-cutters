@@ -1,0 +1,26 @@
+{
+  "entry": "stamp",
+  "design": "crescent.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ],
+    "motif": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ],
+    "handle": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

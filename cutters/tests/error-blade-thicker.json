@@ -1,0 +1,18 @@
+{
+  "entry": "cookie-cutter",
+  "design": "star.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ],
+    "blade": 2.0
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Blade thickness: must be at most the wall thickness"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "entry": "cookie-cutter",
+  "design": "standing.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Outline: the sketch must lie on the XY plane"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "entry": "text-stencil",
+  "params": {
+    "text": "\u00c4\u00d6\u00dc %&@",
+    "text_2": "BOA 80",
+    "text_3": "Rad 4689 pqgd"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

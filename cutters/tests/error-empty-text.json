@@ -1,0 +1,10 @@
+{
+  "entry": "text-stencil",
+  "params": {
+    "text": " "
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "must not be empty"
+  }
+}

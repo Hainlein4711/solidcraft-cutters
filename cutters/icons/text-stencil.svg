@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Text Stencil</title>
+  <path d="M6 14 L58 14 L58 50 L6 50 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 42 L21 22 L23 22 L23 42 L19 42 Z M27 22 L29 22 L36 42 L31 42 L27 42 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 22 L52 22 L52 27 L48.5 27 L48.5 42 L43.5 42 L43.5 27 L40 27 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

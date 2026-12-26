@@ -1,0 +1,18 @@
+{
+  "entry": "cookie-cutter",
+  "design": "ring.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

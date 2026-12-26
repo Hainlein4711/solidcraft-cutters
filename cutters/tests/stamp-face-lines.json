@@ -1,0 +1,43 @@
+{
+  "entry": "stamp",
+  "design": "face.sc",
+  "params": {
+    "outline": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ],
+    "motif": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 1
+      }
+    ],
+    "lines": [
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l1"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l2"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l3"
+      }
+    ],
+    "handle": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

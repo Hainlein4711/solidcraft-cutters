@@ -1,0 +1,25 @@
+{
+  "entry": "stencil",
+  "design": "ring.sc",
+  "params": {
+    "shapes": [
+      {
+        "type": "profile",
+        "sketch": 1,
+        "index": 0
+      }
+    ],
+    "bridges": "3",
+    "bridge_direction": "horizontal"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    },
+    "reply": {
+      "result": {
+        "bridged_pieces": 1
+      }
+    }
+  }
+}

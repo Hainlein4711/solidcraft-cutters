@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "cutters",
+  "name": "Cutters & Stencils",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Cookie cutters, matching stamps and stencils to print, from a sketch, an SVG or a text. Bridges hold the middle of letters such as O and A.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": [
+    "cookie-cutter",
+    "stencil",
+    "stamp",
+    "text",
+    "svg",
+    "baking",
+    "craft",
+    "spray-paint",
+    "lettering",
+    "3d-printing"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "cutters-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cookie-cutter.png",
+      "role": "image"
+    },
+    {
+      "path": "images/stamp.png",
+      "role": "image"
+    },
+    {
+      "path": "images/text-stencil.png",
+      "role": "image"
+    },
+    {
+      "path": "images/in-app.png",
+      "role": "image"
+    }
+  ]
+}
