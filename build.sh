@@ -7,6 +7,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/cutters.wasm -o cutters/cutters.wasm
 "$CLI" plugin check cutters
 "$CLI" plugin test cutters --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs cutters
 rm -f cutters.zip
 (cd cutters && zip -rq ../cutters.zip plugin.json cutters.wasm icons)
 echo "done: cutters.zip"
