@@ -1,7 +1,7 @@
 {
   "id": "cutters",
   "name": "Cutters & Stencils",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Cookie cutters, stamps and stencils to 3D print, from closed sketch shapes, an inserted SVG or a text. Stencils get bridges that hold the middle of letters such as O and A.",
   "capabilities": [
@@ -70,6 +70,7 @@
             "height": {
               "type": "number",
               "title": "Height",
+              "description": "Overall height of the cutter, from the blade to the rim.",
               "default": 15.0,
               "minimum": 8.0,
               "maximum": 60.0,
@@ -79,6 +80,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the cutter wall above the thin blade.",
               "default": 1.2,
               "minimum": 0.8,
               "maximum": 4.0,
@@ -114,6 +116,7 @@
             "rim_height": {
               "type": "number",
               "title": "Rim thickness",
+              "description": "Thickness of the wide rim you press on.",
               "default": 2.0,
               "minimum": 0.8,
               "maximum": 6.0,
@@ -186,6 +189,7 @@
             "plate": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate behind the motif. With a handle, it needs some extra thickness for the socket.",
               "default": 4.0,
               "minimum": 2.0,
               "maximum": 10.0,
@@ -194,6 +198,7 @@
             "relief": {
               "type": "number",
               "title": "Motif height",
+              "description": "How far the motif stands out, and so how deep the print in the dough can get.",
               "default": 2.0,
               "minimum": 0.5,
               "maximum": 6.0,
@@ -202,6 +207,7 @@
             "line_width": {
               "type": "number",
               "title": "Line width",
+              "description": "Width of the raised lines made from picked lines and curves.",
               "default": 1.2,
               "minimum": 0.4,
               "maximum": 5.0,
@@ -217,6 +223,7 @@
             "handle_diameter": {
               "type": "number",
               "title": "Handle diameter",
+              "description": "Diameter of the round handle.",
               "default": 20.0,
               "minimum": 12.0,
               "maximum": 60.0,
@@ -229,6 +236,7 @@
             "handle_height": {
               "type": "number",
               "title": "Handle height",
+              "description": "Length of the handle above the plate.",
               "default": 25.0,
               "minimum": 10.0,
               "maximum": 80.0,
@@ -271,6 +279,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the stencil. Thin stencils give sharper edges, thick ones last longer.",
               "default": 1.0,
               "minimum": 0.4,
               "maximum": 5.0,
@@ -319,6 +328,7 @@
             "bridge_direction": {
               "type": "string",
               "title": "Bridge direction",
+              "description": "Direction of the bridges that hold loose inner pieces, such as the middle of an O.",
               "default": "vertical",
               "oneOf": [
                 {
@@ -348,6 +358,7 @@
             "text": {
               "type": "string",
               "title": "Text",
+              "description": "The text to cut out of the plate.",
               "default": "STENCIL",
               "maxLength": 40,
               "x-solidcraft-section": "Text"
@@ -355,12 +366,14 @@
             "text_2": {
               "type": "string",
               "title": "Second line",
+              "description": "Goes below the first line. Leave empty if not needed.",
               "default": "",
               "maxLength": 40
             },
             "text_3": {
               "type": "string",
               "title": "Third line",
+              "description": "Goes below the second line. Leave empty if not needed.",
               "default": "",
               "maxLength": 40
             },
@@ -384,6 +397,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the stencil. Thin stencils give sharper edges, thick ones last longer.",
               "default": 1.0,
               "minimum": 0.4,
               "maximum": 5.0,
@@ -432,6 +446,7 @@
             "bridge_direction": {
               "type": "string",
               "title": "Bridge direction",
+              "description": "Direction of the bridges that hold loose inner pieces, such as the middle of an O.",
               "default": "vertical",
               "oneOf": [
                 {
