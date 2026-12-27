@@ -1,7 +1,7 @@
 {
   "id": "cutters",
   "name": "Cutters & Stencils",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Cookie cutters, stamps and stencils to 3D print, from closed sketch shapes, an inserted SVG or a text. Stencils get bridges that hold the middle of letters such as O and A.",
   "capabilities": [
@@ -451,5 +451,8 @@
         }
       }
     ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-cutters"
   }
 }
